@@ -1,0 +1,1132 @@
+/* ============================================================
+ *  FitMetal — style.css
+ *  Tasarım Sistemi & Tüm Bileşen Stilleri
+ * ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ═══════════════ DESIGN TOKENS ═══════════════ */
+:root {
+  --bg-color: #0d0f12;
+  --panel-bg: #1a1c23;
+  --panel-border: #2a2d35;
+
+  --primary-color: #00e5ff;
+  --primary-glow: rgba(0, 229, 255, 0.4);
+
+  --accent-pink: #ff3366;
+  --accent-yellow: #ffcc00;
+  --accent-green: #4ade80;
+
+  --text-main: #eef2f3;
+  --text-muted: #8e9eab;
+
+  --metal-gradient: linear-gradient(135deg, #2c303a 0%, #1a1c23 100%);
+  --metal-highlight: linear-gradient(135deg, #434958 0%, #2a2d35 100%);
+
+  --btn-metal: linear-gradient(145deg, #2a2d35, #1d1f25);
+  --btn-metal-shadow: 5px 5px 10px #111216, -5px -5px 10px #292c34;
+  --btn-metal-active: linear-gradient(145deg, #1d1f25, #2a2d35);
+
+  --transition-speed: 0.3s;
+}
+
+/* ═══════════════ RESET ═══════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #000;
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ═══════════════ APP CONTAINER ═══════════════ */
+#app-container {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  background-color: var(--bg-color);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+@media (min-width: 481px) {
+  #app-container {
+    height: 92vh;
+    border-radius: 40px;
+    border: 6px solid var(--panel-border);
+  }
+}
+
+/* ═══════════════ HEADER ═══════════════ */
+.app-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--panel-border);
+  background: var(--metal-gradient);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: -webkit-linear-gradient(#eef2f3, #8e9eab);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+
+.header-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.profile-pic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--panel-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-glow);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.profile-pic:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px var(--primary-glow), 0 0 8px rgba(0, 229, 255, 0.5);
+}
+
+.profile-pic:active {
+  transform: scale(0.95);
+}
+
+/* ═══════════════ MAIN CONTENT ═══════════════ */
+#main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 85px;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+#main-content::-webkit-scrollbar { width: 4px; }
+#main-content::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 2px; }
+
+/* ═══════════════ VIEWS ═══════════════ */
+.view {
+  display: none;
+  padding: 20px;
+  animation: fadeIn 0.35s ease forwards;
+}
+
+.view.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+/* ═══════════════ METAL CARD ═══════════════ */
+.metal-card {
+  background: var(--metal-gradient);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* ═══════════════ TYPOGRAPHY ═══════════════ */
+.text-cyan { color: var(--primary-color); text-shadow: 0 0 8px var(--primary-glow); }
+.text-muted { color: var(--text-muted); font-size: 0.9rem; }
+.font-bold { font-weight: 700; }
+.mb-10 { margin-bottom: 10px; }
+.mb-15 { margin-bottom: 15px; }
+.mt-5 { margin-top: 5px; }
+.mt-20 { margin-top: 20px; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  padding-left: 4px;
+}
+
+/* ═══════════════ CIRCULAR PROGRESS ═══════════════ */
+.progress-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  position: relative;
+}
+
+.progress-ring { width: 200px; height: 200px; }
+
+#calorie-progress {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-text {
+  position: absolute;
+  text-align: center;
+}
+
+.progress-text h2 {
+  font-size: 2.4rem;
+  margin: 0;
+  background: -webkit-linear-gradient(#fff, #bbb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ═══════════════ CALORIE SUMMARY ROW ═══════════════ */
+.calorie-summary-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  margin-top: 10px;
+}
+
+.cal-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.85rem;
+}
+
+/* ═══════════════ EQUATION CARD ═══════════════ */
+.equation-card { text-align: center; }
+
+.equation-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eq-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.eq-label { font-size: 0.75rem; color: var(--text-muted); }
+.eq-value { font-size: 0.95rem; font-weight: 600; }
+.eq-sign { font-size: 1.2rem; color: var(--text-muted); font-weight: 700; }
+
+/* ═══════════════ MACROS ═══════════════ */
+.macros-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.macro-item {
+  text-align: center;
+  padding: 14px 8px;
+  background: var(--metal-highlight);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.macro-bar-bg {
+  height: 5px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.macro-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+.macro-protein { background-color: #ff3366; box-shadow: 0 0 6px rgba(255,51,102,0.5); }
+.macro-carbs { background-color: #00e5ff; box-shadow: 0 0 6px rgba(0,229,255,0.5); }
+.macro-fat { background-color: #ffcc00; box-shadow: 0 0 6px rgba(255,204,0,0.5); }
+
+/* ═══════════════ QUICK TRACK ═══════════════ */
+.quick-track-row {
+  display: flex;
+  gap: 12px;
+}
+
+.quick-track-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 16px;
+}
+
+.quick-track-card:active { transform: scale(0.96); }
+
+/* ═══════════════ FORMS ═══════════════ */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metal-input {
+  width: 100%;
+  padding: 14px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.metal-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+select.metal-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238e9eab' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* ═══════════════ DEFICIT SLIDER ═══════════════ */
+.deficit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #ff3366, #8e9eab 50%, #4ade80);
+  outline: none;
+  margin: 12px 0 6px;
+}
+
+.deficit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,0,0,0.5);
+  border: 3px solid var(--primary-color);
+}
+
+.deficit-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,0,0,0.5);
+  border: 3px solid var(--primary-color);
+}
+
+.deficit-label {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+/* ═══════════════ BUTTONS ═══════════════ */
+.btn-metal {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--btn-metal);
+  box-shadow: var(--btn-metal-shadow);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-metal:active {
+  background: var(--btn-metal-active);
+  box-shadow: inset 5px 5px 10px #111216, inset -5px -5px 10px #292c34;
+  transform: scale(0.98);
+}
+
+.btn-metal-primary {
+  color: var(--primary-color);
+  text-shadow: 0 0 5px var(--primary-glow);
+}
+
+/* ═══════════════ FOOD TABS ═══════════════ */
+.food-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.food-tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  padding: 10px 16px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tab-btn.active {
+  background: var(--primary-color);
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 0 12px var(--primary-glow);
+  border-color: var(--primary-color);
+}
+
+/* ═══════════════ FOOD LIST ═══════════════ */
+.food-list { display: flex; flex-direction: column; gap: 10px; }
+
+.food-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.food-item:hover { background: rgba(0, 229, 255, 0.05); }
+.food-item:active { transform: scale(0.98); }
+.food-info h4 { margin-bottom: 3px; font-size: 0.95rem; }
+
+/* ═══════════════ MEAL ENTRIES ═══════════════ */
+.meal-section {
+  margin-bottom: 12px;
+  background: var(--metal-gradient);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.meal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 8px;
+}
+
+.meal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary-color);
+}
+
+.food-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.food-entry:last-child { border-bottom: none; }
+
+.food-entry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+.food-entry-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: var(--accent-pink);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.btn-remove:hover { background: rgba(255, 51, 102, 0.15); }
+
+/* ═══════════════ EXERCISE ═══════════════ */
+.exercise-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.exercise-entry:last-child { border-bottom: none; }
+
+.exercise-entry-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exercise-entry-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.exercise-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Step Input Row */
+.step-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.step-input-row .metal-input { flex: 1; }
+
+.btn-step {
+  width: 52px !important;
+  min-width: 52px;
+  padding: 14px !important;
+  flex-shrink: 0;
+}
+
+/* ═══════════════ BOTTOM NAV ═══════════════ */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 72px;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--panel-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s, transform 0.2s;
+  padding: 8px 6px;
+  position: relative;
+}
+
+.nav-item.active { color: var(--primary-color); text-shadow: 0 0 10px var(--primary-glow); }
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: var(--primary-color);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.nav-item i { width: 22px; height: 22px; }
+.nav-item span { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.3px; }
+
+/* ═══════════════ RESULTS BOX ═══════════════ */
+.results-box {
+  background: rgba(0, 229, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 18px;
+  display: none;
+}
+
+.results-box.visible {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 10px 0;
+  font-size: 0.9rem;
+}
+
+.result-row:last-child { border-bottom: none; }
+
+/* ═══════════════ TOAST ═══════════════ */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--panel-bg);
+  color: var(--text-main);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--primary-color);
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.2);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+  max-width: 90%;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ═══════════════ CHART CONTAINER ═══════════════ */
+.metal-card canvas {
+  width: 100% !important;
+  max-height: 220px;
+}
+
+/* ═══════════════ SCIENTIFIC STATUS WIDGET ═══════════════ */
+.scientific-status-box {
+  transition: all 0.3s ease;
+}
+
+.status-badge {
+  text-shadow: 0 0 6px var(--glow);
+  box-shadow: 0 0 8px var(--glow-light);
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.status-badge.status-green {
+  --glow: rgba(74, 222, 128, 0.4);
+  --glow-light: rgba(74, 222, 128, 0.15);
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.status-badge.status-yellow {
+  --glow: rgba(255, 204, 0, 0.4);
+  --glow-light: rgba(255, 204, 0, 0.15);
+  background: rgba(255, 204, 0, 0.1);
+  color: #ffcc00;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.status-badge.status-red {
+  --glow: rgba(255, 51, 102, 0.4);
+  --glow-light: rgba(255, 51, 102, 0.15);
+  background: rgba(255, 51, 102, 0.1);
+  color: #ff3366;
+  border: 1px solid rgba(255, 51, 102, 0.3);
+}
+
+/* ═══════════════ NEON WATER BOTTLE ═══════════════ */
+.water-bottle-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.water-bottle-card:hover {
+  border-color: rgba(0, 229, 255, 0.4) !important;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.1) !important;
+}
+.water-bottle-card.full {
+  border-color: rgba(255, 204, 0, 0.4) !important;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.15) !important;
+}
+.water-bottle-card.full .water-bottle-svg {
+  filter: drop-shadow(0 0 8px rgba(255, 204, 0, 0.6)) !important;
+}
+.water-bottle-svg {
+  transition: filter 0.5s ease;
+}
+
+/* Dalgalanma Animasyonu */
+@keyframes wave-flow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.water-bottle-card .water-wave-overlay {
+  position: absolute;
+  left: 22px;
+  width: 56px;
+  height: 56px;
+  background: rgba(0, 240, 255, 0.1);
+  border-radius: 40%;
+  animation: wave-flow 6s infinite linear;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  bottom: 32px;
+}
+
+/* ═══════════════ MACRO DONUT CHART ═══════════════ */
+.donut-svg circle {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.macro-donut-card {
+  transition: border-color 0.3s ease;
+}
+.macro-donut-card:hover {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+.legend-item {
+  transition: transform 0.2s, opacity 0.2s;
+}
+.legend-item:hover {
+  transform: translateX(4px);
+  opacity: 0.9;
+}
+
+/* ═══════════════ CYBER ACHIEVEMENTS ═══════════════ */
+.achievements-grid {
+  margin-bottom: 10px;
+}
+.achievement-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.achievement-card.locked {
+  filter: grayscale(1) opacity(0.45);
+}
+.achievement-card.unlocked {
+  filter: none;
+  background: rgba(255, 255, 255, 0.01);
+  cursor: help;
+}
+.achievement-card.unlocked:hover {
+  transform: translateY(-2px);
+}
+.badge-icon-wrapper {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.achievement-card.locked .badge-icon {
+  color: #8e9eab;
+}
+.achievement-info h5 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #fff;
+  font-weight: 600;
+}
+.achievement-status {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Unlocked Neon Glows */
+.achievement-card.unlocked#badge-protein {
+  border-color: rgba(255, 204, 0, 0.35);
+  box-shadow: 0 0 12px rgba(255, 204, 0, 0.1);
+}
+.achievement-card.unlocked#badge-protein .badge-icon-wrapper {
+  background: rgba(255, 204, 0, 0.1);
+  box-shadow: 0 0 8px rgba(255, 204, 0, 0.2);
+}
+.achievement-card.unlocked#badge-protein .badge-icon {
+  color: #ffcc00;
+}
+.achievement-card.unlocked#badge-protein .achievement-status {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+.achievement-card.unlocked#badge-burn {
+  border-color: rgba(255, 51, 102, 0.35);
+  box-shadow: 0 0 12px rgba(255, 51, 102, 0.1);
+}
+.achievement-card.unlocked#badge-burn .badge-icon-wrapper {
+  background: rgba(255, 51, 102, 0.1);
+  box-shadow: 0 0 8px rgba(255, 51, 102, 0.2);
+}
+.achievement-card.unlocked#badge-burn .badge-icon {
+  color: #ff3366;
+}
+.achievement-card.unlocked#badge-burn .achievement-status {
+  color: #ff3366;
+  font-weight: bold;
+}
+
+.achievement-card.unlocked#badge-steps {
+  border-color: rgba(74, 222, 128, 0.35);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.1);
+}
+.achievement-card.unlocked#badge-steps .badge-icon-wrapper {
+  background: rgba(74, 222, 128, 0.1);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.2);
+}
+.achievement-card.unlocked#badge-steps .badge-icon {
+  color: #4ade80;
+}
+.achievement-card.unlocked#badge-steps .achievement-status {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.achievement-card.unlocked#badge-water {
+  border-color: rgba(0, 229, 255, 0.35);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.1);
+}
+.achievement-card.unlocked#badge-water .badge-icon-wrapper {
+  background: rgba(0, 229, 255, 0.1);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+}
+.achievement-card.unlocked#badge-water .badge-icon {
+  color: #00e5ff;
+}
+.achievement-card.unlocked#badge-water .achievement-status {
+  color: #00e5ff;
+  font-weight: bold;
+}
+
+/* Tooltip on hover achievements */
+.achievement-card::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: #0d0f12;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 0.65rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: normal;
+  width: 150px;
+  z-index: 100;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+.achievement-card:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ═══════════════ BARKOD SCANNER SIMULATOR ═══════════════ */
+.scanner-modal {
+  display: flex;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.scanner-laser {
+  animation: laser-sweep 2.5s infinite linear;
+}
+@keyframes laser-sweep {
+  0% { top: 15px; }
+  50% { top: 200px; }
+  100% { top: 15px; }
+}
+.btn-barcode-scan {
+  transition: all 0.2s;
+}
+.btn-barcode-scan:active {
+  transform: scale(0.95);
+  background: rgba(0, 229, 255, 0.1);
+}
+
+/* ═══════════════ BENİM GÜNLÜĞÜM SEKME STİLLERİ ═══════════════ */
+.diary-entry-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s, transform 0.2s;
+}
+.diary-entry-card:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+.diary-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.diary-entry-title {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fff;
+}
+.diary-badge-green {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.15);
+  text-shadow: 0 0 4px rgba(74, 222, 128, 0.3);
+}
+.diary-badge-red {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #ff3366;
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid rgba(255, 51, 102, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  box-shadow: 0 0 6px rgba(255, 51, 102, 0.15);
+  text-shadow: 0 0 4px rgba(255, 51, 102, 0.3);
+}
+.diary-entry-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.diary-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.journey-arrow {
+  animation: pulse-arrow 2s infinite ease-in-out;
+}
+@keyframes pulse-arrow {
+  0% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0.2; }
+}
+
+/* ═══════════════ SİBER PROFİL EKRANI ═══════════════ */
+
+/* Avatar dönen halka animasyonu */
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Avatar kartı */
+.profile-avatar-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-avatar-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 120%, rgba(0, 229, 255, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+}
+
+.profile-avatar-inner {
+  position: relative;
+  z-index: 1;
+  transition: box-shadow 0.3s ease;
+}
+
+.profile-avatar-card:hover .profile-avatar-inner {
+  box-shadow: 0 0 30px var(--primary-glow), 0 0 60px rgba(0, 229, 255, 0.15);
+}
+
+/* Kaydet Butonu Parlama Efekti */
+@keyframes btn-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 229, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+#btn-save-profile {
+  animation: btn-pulse 2.5s infinite;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+#btn-save-profile:hover {
+  background: rgba(0, 229, 255, 0.08);
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+  animation: none;
+}
+
+#btn-save-profile:active {
+  transform: scale(0.97);
+  background: rgba(0, 229, 255, 0.12);
+}
+
+/* Siber Matris Sonuçları Kartı */
+#profile-results-card {
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+#profile-results-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  opacity: 0.5;
+  animation: scan-line 3s infinite ease-in-out;
+}
+
+@keyframes scan-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+#profile-results-card .result-row:last-child {
+  border-bottom: none;
+}
+
+#profile-results-card h4 {
+  letter-spacing: 0.5px;
+}
+
+/* Profil View'ındaki form alanları için ince glow efekti */
+#view-profile .metal-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+}
+
+/* Avatar ring animasyonu */
+.avatar-ring {
+  animation: spin-ring 20s infinite linear !important;
+}
+
+/* Profil View başlık dekorasyon */
+#view-profile .view-title {
+  position: relative;
+}
+
+#view-profile .view-title::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #00e5ff, transparent);
+  border-radius: 1px;
+}
+

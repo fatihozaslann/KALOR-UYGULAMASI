@@ -1,0 +1,8 @@
+{
+  "appId": "com.fitmetal.app",
+  "appName": "FitMetal",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="FitMetal — Günlük kalori ve aktivite takip uygulaması. BMR/TDEE hesaplama, öğün takibi, egzersiz ve adım sayar.">
+  <meta name="keywords" content="kalori sayma, diyet, BMR, TDEE, fitness, kalori takip, kilo verme, beslenme">
+  <meta name="author" content="FitMetal">
+  <meta name="robots" content="index, follow">
+
+  <!-- PWA: Theme Colors -->
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="background-color" content="#0d0f12">
+
+  <!-- Apple PWA (iPhone/iPad) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FitMetal">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Apple Touch Icons (iPhone/iPad ana ekran ikonu) -->
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="120x120" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="152x152" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="167x167" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.svg">
+
+  <!-- Apple Splash Screens (tam ekran PWA için) -->
+  <link rel="apple-touch-startup-image" href="icon.svg">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="icon.svg">
+
+  <!-- Open Graph (sosyal medya paylaşımı) -->
+  <meta property="og:title" content="FitMetal — Kalori &amp; Aktivite Takip">
+  <meta property="og:description" content="Günlük kalori ve aktivite takibi. BMR/TDEE hesaplama, öğün ekle, egzersiz kaydet.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icon.svg">
+
+  <title>FitMetal — Kalori &amp; Aktivite Takip</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header class="app-header">
+      <div class="app-title">FITMETAL</div>
+      <div class="header-date" id="header-date"></div>
+      <div class="profile-pic">
+        <i data-lucide="user" color="#00e5ff"></i>
+      </div>
+    </header>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <div id="main-content">
+      
+      <!-- ════════════ HOME / DASHBOARD ════════════ -->
+      <section id="view-home" class="view active">
+        
+        <!-- Dairesel Kalori Progress -->
+        <div class="metal-card">
+          <div class="progress-container">
+            <svg class="progress-ring" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="100" fill="transparent" stroke="#1f2229" stroke-width="12"></circle>
+              <circle id="calorie-progress" cx="110" cy="110" r="100" fill="transparent" stroke="#00e5ff" stroke-width="12" stroke-dasharray="628" stroke-dashoffset="628" stroke-linecap="round" transform="rotate(-90 110 110)" filter="drop-shadow(0 0 6px #00e5ff)"></circle>
+            </svg>
+            <div class="progress-text">
+              <h2 id="calories-left">0</h2>
+              <div class="text-muted">Kcal Kaldı</div>
+            </div>
+          </div>
+          <div class="calorie-summary-row">
+            <div class="cal-summary-item">
+              <i data-lucide="target" style="width:16px;height:16px;color:#8e9eab;"></i>
+              <span class="text-muted">Hedef</span>
+              <span id="calories-goal" class="text-cyan font-bold">0</span>
+            </div>
+            <div class="cal-summary-item">
+              <i data-lucide="utensils" style="width:16px;height:16px;color:#ffcc00;"></i>
+              <span class="text-muted">Alınan</span>
+              <span id="calories-eaten" class="font-bold">0</span>
+            </div>
+            <div class="cal-summary-item">
+              <i data-lucide="flame" style="width:16px;height:16px;color:#ff3366;"></i>
+              <span class="text-muted">Yakılan</span>
+              <span id="burned-total" class="font-bold" style="color:#ff3366;">0 kcal</span>
+            </div>
+          </div>
+          <!-- BİLİMSEL KİLO ETKİSİ PANELİ -->
+          <div class="scientific-status-box" id="scientific-status-box" style="margin-top: 15px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.03);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 1px;"><i data-lucide="microscope" style="width:12px;height:12px;vertical-align:middle;margin-right:4px;"></i> Bilimsel Kilo Etkisi</span>
+              <span id="scientific-status-badge" class="status-badge status-green" style="font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 20px;">YAĞ YAKIMI</span>
+            </div>
+            <div id="scientific-status-desc" style="font-size: 0.8rem; color: var(--text-main); line-height: 1.4;">
+              Hesaplanıyor...
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalori Denklemi Kartı -->
+        <div class="metal-card equation-card">
+          <h4 style="margin-bottom:10px;"><i data-lucide="calculator" style="width:16px;height:16px;"></i> Günlük Kalori Dengesi</h4>
+          <div class="equation-row">
+            <div class="eq-item">
+              <div class="eq-label">Egzersiz</div>
+              <div class="eq-value" id="burned-exercise" style="color:#ff3366;">0 kcal</div>
+            </div>
+            <div class="eq-sign">+</div>
+            <div class="eq-item">
+              <div class="eq-label">Adım</div>
+              <div class="eq-value" id="burned-steps" style="color:#ffcc00;">0 kcal</div>
+            </div>
+            <div class="eq-sign">=</div>
+            <div class="eq-item">
+              <div class="eq-label">Toplam Yakılan</div>
+              <div class="eq-value text-cyan font-bold" id="burned-total-eq">0 kcal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Makrolar -->
+        <h3 class="section-title"><i data-lucide="pie-chart" style="width:16px;height:16px;"></i> Makrolar</h3>
+        
+        <!-- Makro Donut Chart -->
+        <div class="metal-card macro-donut-card" style="display: flex; align-items: center; justify-content: space-around; padding: 15px; margin-bottom: 15px;">
+          <div class="donut-chart-container" style="position: relative; width: 140px; height: 140px;">
+            <svg width="140" height="140" viewBox="0 0 140 140" class="donut-svg">
+              <!-- Arka plan gri halka -->
+              <circle cx="70" cy="70" r="50" fill="transparent" stroke="#1f2229" stroke-width="12"></circle>
+              <!-- Karbonhidrat Halka Dilimi (Yeşil) -->
+              <circle id="donut-carbs" cx="70" cy="70" r="50" fill="transparent" stroke="#4ade80" stroke-width="12" stroke-dasharray="314.15" stroke-dashoffset="314.15" stroke-linecap="round" transform="rotate(-90 70 70)" filter="drop-shadow(0 0 4px #4ade80)"></circle>
+              <!-- Protein Halka Dilimi (Sarı) -->
+              <circle id="donut-protein" cx="70" cy="70" r="50" fill="transparent" stroke="#ffcc00" stroke-width="12" stroke-dasharray="314.15" stroke-dashoffset="314.15" stroke-linecap="round" transform="rotate(-90 70 70)" filter="drop-shadow(0 0 4px #ffcc00)"></circle>
+              <!-- Yağ Halka Dilimi (Kırmızı) -->
+              <circle id="donut-fat" cx="70" cy="70" r="50" fill="transparent" stroke="#ff3366" stroke-width="12" stroke-dasharray="314.15" stroke-dashoffset="314.15" stroke-linecap="round" transform="rotate(-90 70 70)" filter="drop-shadow(0 0 4px #ff3366)"></circle>
+            </svg>
+            <div class="donut-center-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 80px;">
+              <span id="donut-macro-val" class="font-bold text-cyan" style="font-size: 1.1rem; display: block; line-height: 1.1;">0%</span>
+              <span id="donut-macro-label" class="text-muted" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px;">Karbonh.</span>
+            </div>
+          </div>
+          <div class="macro-donut-legends" style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="legend-item" style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; cursor: pointer;" onclick="highlightDonutSegment('carbs')">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 6px #4ade80;"></span>
+              <span class="text-muted">Karbonhidrat:</span> <strong id="donut-carb-pct">0%</strong>
+            </div>
+            <div class="legend-item" style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; cursor: pointer;" onclick="highlightDonutSegment('protein')">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: #ffcc00; display: inline-block; box-shadow: 0 0 6px #ffcc00;"></span>
+              <span class="text-muted">Protein:</span> <strong id="donut-pro-pct">0%</strong>
+            </div>
+            <div class="legend-item" style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; cursor: pointer;" onclick="highlightDonutSegment('fat')">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: #ff3366; display: inline-block; box-shadow: 0 0 6px #ff3366;"></span>
+              <span class="text-muted">Yağ:</span> <strong id="donut-fat-pct">0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="macros-grid">
+          <div class="macro-item">
+            <div class="text-muted">Karbonhidrat</div>
+            <div class="font-bold mt-5" id="carb-text">0 / 0g</div>
+            <div class="macro-bar-bg"><div class="macro-bar-fill macro-carbs" style="width:0%;"></div></div>
+          </div>
+          <div class="macro-item">
+            <div class="text-muted">Protein</div>
+            <div class="font-bold mt-5" id="pro-text">0 / 0g</div>
+            <div class="macro-bar-bg"><div class="macro-bar-fill macro-protein" style="width:0%;"></div></div>
+          </div>
+          <div class="macro-item">
+            <div class="text-muted">Yağ</div>
+            <div class="font-bold mt-5" id="fat-text">0 / 0g</div>
+            <div class="macro-bar-bg"><div class="macro-bar-fill macro-fat" style="width:0%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Su & Adım -->
+        <h3 class="section-title"><i data-lucide="activity" style="width:16px;height:16px;"></i> Günlük Takip</h3>
+        <div class="quick-track-row">
+          <div class="metal-card quick-track-card water-bottle-card" id="btn-water" style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 15px; cursor: pointer; position: relative; overflow: hidden;">
+            <div class="water-bottle-container" style="position: relative; width: 45px; height: 70px;">
+              <svg class="water-bottle-svg" viewBox="0 0 100 150" width="45" height="70" style="display: block; overflow: visible;">
+                <!-- Sise Kafesi / Metalik Çerçeve -->
+                <rect x="20" y="30" width="60" height="110" rx="10" ry="10" fill="transparent" stroke="#2c303b" stroke-width="4"></rect>
+                <rect x="35" y="10" width="30" height="20" rx="4" ry="4" fill="transparent" stroke="#2c303b" stroke-width="4"></rect>
+                <!-- Şişe Kapağı Çizgileri -->
+                <line x1="38" y1="18" x2="62" y2="18" stroke="#2c303b" stroke-width="3" />
+                
+                <!-- Şişe İçi Sıvı Alanı Maskelenmiş -->
+                <mask id="bottle-mask">
+                  <rect x="22" y="32" width="56" height="106" rx="8" ry="8" fill="white"></rect>
+                  <rect x="37" y="12" width="26" height="18" rx="2" ry="2" fill="white"></rect>
+                </mask>
+                
+                <g mask="url(#bottle-mask)">
+                  <!-- Sıvı Seviyesi (Neon Mavi Dalgalı) -->
+                  <rect id="water-liquid" x="10" y="150" width="80" height="150" fill="url(#water-grad)" style="transition: y 0.5s ease-out;"></rect>
+                </g>
+                
+                <!-- Neon Su Derecelendirme Çizgileri -->
+                <line x1="25" y1="60" x2="35" y2="60" stroke="rgba(0, 229, 255, 0.2)" stroke-width="2" />
+                <line x1="25" y1="85" x2="35" y2="85" stroke="rgba(0, 229, 255, 0.2)" stroke-width="2" />
+                <line x1="25" y1="110" x2="35" y2="110" stroke="rgba(0, 229, 255, 0.2)" stroke-width="2" />
+                
+                <defs>
+                  <!-- Neon Sıvı Gradyanı -->
+                  <linearGradient id="water-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#0066ff" stop-opacity="0.95" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <!-- Dalgalanma Efekti İçin CSS overlay -->
+              <div class="water-wave-overlay"></div>
+            </div>
+            <div class="water-info" style="text-align: left;">
+              <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Su Takibi</div>
+              <div class="font-bold text-cyan" id="water-count" style="font-size: 1.1rem; margin-top: 3px;">0 / 3 L</div>
+            </div>
+          </div>
+          <div class="metal-card quick-track-card" id="btn-steps-display">
+            <i data-lucide="footprints" color="#ffcc00"></i>
+            <div>Adım</div>
+            <div class="font-bold" id="step-count">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ ÖĞÜN EKLE ════════════ -->
+      <section id="view-add-food" class="view">
+        <h2 class="view-title"><i data-lucide="utensils" style="width:22px;height:22px;"></i> Öğün Ekle</h2>
+        
+        <!-- Öğün Tabları -->
+        <div class="food-tabs">
+          <div class="tab-btn active" data-meal="breakfast"><i data-lucide="sunrise" style="width:14px;height:14px;"></i> Kahvaltı</div>
+          <div class="tab-btn" data-meal="lunch"><i data-lucide="sun" style="width:14px;height:14px;"></i> Öğle</div>
+          <div class="tab-btn" data-meal="dinner"><i data-lucide="moon" style="width:14px;height:14px;"></i> Akşam</div>
+          <div class="tab-btn" data-meal="snack"><i data-lucide="cookie" style="width:14px;height:14px;"></i> Ara Öğün</div>
+        </div>
+
+        <!-- Arama ve Özel Ekle -->
+        <!-- Arama ve Barkod/Özel Ekle -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <input type="text" id="search-input" class="metal-input" placeholder="Yemek Ara (Örn: Yumurta, Tavuk, Pilav)..." style="flex: 1; margin-bottom: 0;">
+          <button class="btn-metal" id="btn-barcode-scan" style="width: auto; padding: 0 14px; margin: 0; border-radius: 10px; border: 1px solid rgba(0, 229, 255, 0.3); color: #00e5ff;" title="Barkod Tara">
+            <i data-lucide="scan"></i>
+          </button>
+          <button class="btn-metal" id="btn-toggle-custom-food" style="width: auto; padding: 0 16px; margin: 0; border-radius: 10px;">
+            <i data-lucide="plus"></i> Özel Ekle
+          </button>
+        </div>
+
+        <!-- Özel Yemek Ekleme Paneli -->
+        <div class="metal-card" id="custom-food-card" style="display: none; margin-bottom: 15px;">
+          <h4 class="mb-10"><i data-lucide="plus-circle" style="width:16px;height:16px;color:#00e5ff;vertical-align:middle;margin-right:4px;"></i> Özel Yemek Ekle</h4>
+          <div class="form-group">
+            <label>Yemek Adı</label>
+            <input type="text" id="custom-food-name" class="metal-input" placeholder="Örn: Ev Yapımı Lazanya">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Kalori (kcal)</label>
+              <input type="number" id="custom-food-cals" class="metal-input" placeholder="Örn: 350" min="0">
+            </div>
+            <div class="form-group">
+              <label>Protein (g)</label>
+              <input type="number" id="custom-food-p" class="metal-input" placeholder="Örn: 15" min="0">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Karbonhidrat (g)</label>
+              <input type="number" id="custom-food-c" class="metal-input" placeholder="Örn: 40" min="0">
+            </div>
+            <div class="form-group">
+              <label>Yağ (g)</label>
+              <input type="number" id="custom-food-f" class="metal-input" placeholder="Örn: 10" min="0">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Ölçek Tipi</label>
+              <select id="custom-food-unit-type" class="metal-input">
+                <option value="adet" selected>1 Adet / Porsiyon için</option>
+                <option value="gram">100 Gram için</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="custom-food-amount-label">Miktar (Adet)</label>
+              <input type="number" id="custom-food-amount" class="metal-input" value="1" min="0.1" step="0.1">
+            </div>
+          </div>
+
+          <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+            <input type="checkbox" id="custom-food-save-db" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-color);">
+            <label for="custom-food-save-db" style="margin-bottom: 0; cursor: pointer; font-size: 0.85rem; user-select: none;">Kendi Yemek Kütüphaneme Kaydet (Aramada çıksın)</label>
+          </div>
+
+          <button class="btn-metal btn-metal-primary" id="btn-add-custom-food" style="padding: 12px; font-size: 0.9rem;">
+            <i data-lucide="plus"></i> Listeye Ekle
+          </button>
+        </div>
+        
+        <!-- Miktar Seçim Paneli (Tane & Gram) -->
+        <div class="metal-card" id="portion-selector-card" style="display: none; margin-bottom: 15px;">
+          <h4 class="mb-10" id="portion-food-name"><i data-lucide="scale" style="width:18px;height:18px;color:#00e5ff;vertical-align:middle;margin-right:4px;"></i> Miktar Seçin</h4>
+          <div class="text-muted mb-15" id="portion-food-desc">1 Adet (50g) = 75 kcal</div>
+          
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Ölçü Birimi</label>
+              <select id="portion-type-select" class="metal-input">
+                <option value="adet" selected>Adet / Tane</option>
+                <option value="gram">Gram (g)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="portion-amount-label">Miktar (Adet)</label>
+              <input type="number" id="portion-amount-input" class="metal-input" value="1" min="0.1" step="0.1">
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button class="btn-metal" id="btn-cancel-portion" style="flex: 1; padding: 12px; margin: 0; background: rgba(255,255,255,0.03); border: 1px solid var(--panel-border);">
+              İptal
+            </button>
+            <button class="btn-metal btn-metal-primary" id="btn-confirm-portion" style="flex: 1; padding: 12px; margin: 0;">
+              Öğüne Ekle
+            </button>
+          </div>
+        </div>
+        
+        <div class="food-list" id="search-results"></div>
+
+        <!-- Bugünün Öğünleri -->
+        <h3 class="section-title mt-20"><i data-lucide="clipboard-list" style="width:16px;height:16px;"></i> Bugünün Öğünleri</h3>
+        <div id="meal-entries"></div>
+      </section>
+
+      <!-- ════════════ MY DIARY / BENİM GÜNLÜĞÜM ════════════ -->
+      <section id="view-diary" class="view">
+        <h2 class="view-title"><i data-lucide="book-open" style="width:22px;height:22px;"></i> Benim Günlüğüm</h2>
+        <div class="text-muted mb-15">Kilo değişiminiz ve geçmiş günlerinizin siber özet kaydı.</div>
+
+        <!-- Kilo Değişim Kartı (Neon Journey) -->
+        <div class="metal-card journey-card" style="padding: 20px; position: relative; overflow: hidden; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 1.1px;"><i data-lucide="milestone" style="width:12px;height:12px;vertical-align:middle;margin-right:4px;"></i> Yolculuk Özeti</span>
+            <span id="journey-status-badge" class="status-badge status-green" style="font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 20px;">BAŞLADI</span>
+          </div>
+          
+          <div class="journey-stats-row" style="display: flex; justify-content: space-around; align-items: center; margin: 15px 0;">
+            <div class="stat-box" style="text-align: center;">
+              <div class="text-muted" style="font-size: 0.8rem;">Başlangıç</div>
+              <div class="font-bold text-cyan" id="journey-start-weight" style="font-size: 1.4rem; margin-top: 5px;">0 kg</div>
+            </div>
+            <div class="journey-arrow" style="color: rgba(255,255,255,0.08); font-size: 1.5rem;"><i data-lucide="chevrons-right"></i></div>
+            <div class="stat-box" style="text-align: center;">
+              <div class="text-muted" style="font-size: 0.8rem;">Güncel</div>
+              <div class="font-bold text-cyan" id="journey-current-weight" style="font-size: 1.4rem; margin-top: 5px;">0 kg</div>
+            </div>
+          </div>
+
+          <!-- Büyük Kilo Kaybı/Kazancı Parıltı Rozeti -->
+          <div id="journey-change-box" style="text-align: center; margin-top: 15px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.03);">
+            <div id="journey-change-val" class="font-bold" style="font-size: 1.1rem; color: #4ade80; text-shadow: 0 0 8px rgba(74,222,128,0.4);">
+              Tebrikler! Bugüne kadar 0 kg verdiniz.
+            </div>
+            <div id="journey-change-desc" class="text-muted" style="font-size: 0.75rem; margin-top: 4px;">
+              Kilo hedefinize ulaşmak için kararlılıkla devam edin!
+            </div>
+          </div>
+        </div>
+
+        <!-- Geçmiş Günlerin Kayıtları (Log History) -->
+        <h3 class="section-title mt-20"><i data-lucide="history" style="width:16px;height:16px;"></i> Günlük Geçmişi</h3>
+        <div class="diary-history-list" id="diary-history-list" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+          <div class="text-muted" style="padding: 15px 0;">Henüz geçmiş gün kaydı bulunmamaktadır. Günler geçtikçe burada listelenecektir!</div>
+        </div>
+      </section>
+
+      <!-- ════════════ AKTİVİTE ════════════ -->
+      <section id="view-activity" class="view">
+        <h2 class="view-title"><i data-lucide="dumbbell" style="width:22px;height:22px;"></i> Aktivite & Egzersiz</h2>
+
+        <!-- Egzersiz Ekleme Formu -->
+        <div class="metal-card">
+          <h4 class="mb-10">Egzersiz Ekle</h4>
+          <div class="form-group">
+            <label>Egzersiz Türü</label>
+            <select id="exercise-select" class="metal-input">
+              <option value="1">🚶 Yürüyüş (Normal)</option>
+              <option value="2">🚶‍♂️ Yürüyüş (Hızlı)</option>
+              <option value="3">🏃 Koşu (Hafif)</option>
+              <option value="4">🏃‍♂️ Koşu (Hızlı)</option>
+              <option value="5">🚴 Bisiklet</option>
+              <option value="6">🏊 Yüzme</option>
+              <option value="7" selected>🏋️ Ağırlık Antrenmanı</option>
+              <option value="8">🔥 HIIT</option>
+              <option value="9">🧘 Yoga</option>
+              <option value="10">💪 Pilates</option>
+              <option value="11">⏫ İp Atlama</option>
+              <option value="12">💃 Dans</option>
+              <option value="13">🏀 Basketbol</option>
+              <option value="14">⚽ Futbol</option>
+              <option value="15">🪜 Merdiven Çıkma</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Süre (dakika)</label>
+            <input type="number" id="exercise-duration" class="metal-input" placeholder="Örn: 45" min="1" max="300">
+          </div>
+          <button class="btn-metal btn-metal-primary" id="btn-add-exercise">
+            <i data-lucide="plus-circle"></i> Egzersiz Ekle
+          </button>
+        </div>
+
+        <!-- Adım Sayar -->
+        <div class="metal-card">
+          <h4 class="mb-10" style="display:flex; justify-content:space-between; align-items:center;">
+            <span><i data-lucide="footprints" style="width:18px;height:18px;color:#ffcc00;"></i> Adım Sayar</span>
+            <button id="btn-start-pedometer" class="btn-metal" style="padding: 4px 10px; font-size: 0.75rem; width: auto; margin: 0; display: none;">
+              <i data-lucide="play" style="width:12px;height:12px;"></i> Otomatik Say
+            </button>
+          </h4>
+          <div class="text-muted mb-10">Otomatik sayacı başlatın veya adımlarınızı manuel girin.</div>
+          <div class="step-input-row">
+            <input type="number" id="step-input" class="metal-input" placeholder="Örn: 10000" min="0" max="100000">
+            <button class="btn-metal btn-step" id="btn-update-steps">
+              <i data-lucide="check"></i>
+            </button>
+          </div>
+          <div class="text-muted mt-5" id="step-display" style="font-size:0.85rem;">0 adım → 0 kcal</div>
+        </div>
+
+        <!-- Bugünün Egzersizleri -->
+        <h3 class="section-title mt-20"><i data-lucide="list-checks" style="width:16px;height:16px;"></i> Bugünün Egzersizleri</h3>
+        <div class="metal-card">
+          <div id="exercise-list"></div>
+          <div class="exercise-total-row">
+            <span class="font-bold">Toplam Yakılan:</span>
+            <span class="text-cyan font-bold" id="total-exercise-burned">0 kcal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ HESAPLAMA ════════════ -->
+      <section id="view-calculator" class="view">
+        <h2 class="view-title"><i data-lucide="calculator" style="width:22px;height:22px;"></i> BMR & Hedef Hesapla</h2>
+        <div class="text-muted mb-10">Kişisel verilerinle günlük kalori ihtiyacını hesapla.</div>
+
+        <div class="metal-card">
+          <div class="form-group">
+            <label>Cinsiyet</label>
+            <select id="calc-gender" class="metal-input">
+              <option value="male">Erkek</option>
+              <option value="female">Kadın</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Yaş</label>
+              <input type="number" id="calc-age" class="metal-input" value="25">
+            </div>
+            <div class="form-group">
+              <label>Boy (cm)</label>
+              <input type="number" id="calc-height" class="metal-input" value="175">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Kilo (kg)</label>
+            <input type="number" id="calc-weight" class="metal-input" value="70" step="0.1">
+          </div>
+          <div class="form-group">
+            <label>Aktivite Seviyesi</label>
+            <select id="calc-activity" class="metal-input">
+              <option value="1.2">Masa başı (Hareketsiz)</option>
+              <option value="1.375">Hafif Egzersiz (1-3 gün/hafta)</option>
+              <option value="1.55" selected>Orta Egzersiz (3-5 gün/hafta)</option>
+              <option value="1.725">Ağır Egzersiz (6-7 gün/hafta)</option>
+              <option value="1.9">Çok Ağır / Profesyonel Sporcu</option>
+            </select>
+          </div>
+          
+          <!-- Kalori Açığı Slider -->
+          <div class="form-group">
+            <label>Kalori Hedefi Ayarla</label>
+            <input type="range" id="calc-deficit" class="deficit-slider" min="-1000" max="1000" step="50" value="0">
+            <div class="deficit-label" id="deficit-label">Kalori Dengesi: 0 kcal (Kilo Koruma)</div>
+          </div>
+
+          <button class="btn-metal btn-metal-primary" id="btn-calculate">
+            <i data-lucide="calculator"></i> Hesapla
+          </button>
+
+          <!-- Sonuçlar -->
+          <div id="calc-results" class="results-box">
+            <div class="result-row"><span>BMI (Vücut Kitle İndeksi):</span> <span id="res-bmi" class="font-bold">-</span></div>
+            <div class="result-row"><span>Yağsız Kütle (LBM):</span> <span id="res-lbm" class="font-bold" style="color:#ffcc00;">-</span></div>
+            <div class="result-row" style="border-top:1px solid rgba(255,255,255,0.04);margin-top:8px;padding-top:8px;">
+              <span>BMR (Bazal Metabolizma):</span> <span id="res-bmr" class="font-bold">-</span>
+            </div>
+            <div class="result-row" style="font-size:0.78rem;color:var(--text-muted);margin-top:-4px;padding-bottom:4px;">
+              <span>Kullanılan Formül:</span> <span id="res-formula" style="color:#00e5ff;">-</span>
+            </div>
+            <div class="result-row"><span>TDEE (Günlük Toplam Harcama):</span> <span id="res-tdee" class="text-cyan font-bold">-</span></div>
+            <div class="result-row"><span>Günlük Kalori Hedefi:</span> <span id="res-goal" class="font-bold" style="color:#4ade80;">-</span></div>
+            <div class="result-row"><span>Makro Hedefleri:</span> <span id="res-macros" class="font-bold">-</span></div>
+            <div class="result-row" style="border-top:1px solid rgba(255,255,255,0.04);margin-top:8px;padding-top:8px;">
+              <span>İdeal Kilo Aralığı:</span> <span id="res-ideal-weight" class="font-bold" style="color:#a78bfa;">-</span>
+            </div>
+            <div class="result-row"><span>Haftalık Kilo Değişimi:</span> <span id="res-weekly" class="font-bold">-</span></div>
+            <div class="result-row"><span>Aylık Projeksiyon:</span> <span id="res-monthly" class="font-bold">-</span></div>
+            <button class="btn-metal mt-20" id="btn-apply-goal" style="padding:12px;font-size:0.9rem;border:1px solid rgba(0,229,255,0.3);color:#00e5ff;">
+              <i data-lucide="home"></i> Ana Sayfaya Git
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ İSTATİSTİK ════════════ -->
+      <section id="view-stats" class="view">
+        <h2 class="view-title"><i data-lucide="bar-chart-2" style="width:22px;height:22px;"></i> Performans Raporu</h2>
+
+        <!-- Zaman Aralığı Toggle -->
+        <div class="chart-range-toggle" style="display: flex; gap: 8px; margin-bottom: 15px;">
+          <button class="chart-range-btn active" data-range="7" style="flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(0,229,255,0.3); background: rgba(0,229,255,0.1); color: #00e5ff; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-family: inherit;">
+            <i data-lucide="calendar" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i> Son 7 Gün
+          </button>
+          <button class="chart-range-btn" data-range="30" style="flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-family: inherit;">
+            <i data-lucide="calendar-range" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i> Son 30 Gün
+          </button>
+        </div>
+
+        <!-- Kalori Grafiği -->
+        <div class="metal-card">
+          <h4 class="mb-10" id="calorie-chart-title">7 Günlük Kalori Dengesi</h4>
+          <canvas id="calorieChart" width="400" height="220"></canvas>
+        </div>
+
+        <!-- Ağırlık Grafiği -->
+        <div class="metal-card">
+          <h4 class="mb-10">Ağırlık Değişim Trendi</h4>
+          <canvas id="weightChart" width="400" height="220"></canvas>
+        </div>
+
+        <!-- Kilo Girişi -->
+        <div class="metal-card">
+          <h4 class="mb-10"><i data-lucide="scale" style="width:16px;height:16px;"></i> Günlük Kilo Kaydı</h4>
+          <div class="step-input-row">
+            <input type="number" id="weight-input" class="metal-input" placeholder="Örn: 69.5" step="0.1" min="30" max="300">
+            <button class="btn-metal btn-step" id="btn-log-weight">
+              <i data-lucide="check"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Günlük Özet -->
+        <div class="metal-card">
+          <h4 class="mb-10">Bugünün Özeti</h4>
+          <div class="result-row">
+            <span>Alınan Kalori:</span>
+            <span class="font-bold" id="stat-cal-in">0 kcal</span>
+          </div>
+          <div class="result-row">
+            <span>Yakılan (Egzersiz + Adım):</span>
+            <span class="text-cyan font-bold" id="stat-cal-out">0 kcal</span>
+          </div>
+          <div class="result-row">
+            <span>Net Kalori:</span>
+            <span class="font-bold" id="stat-net">0 kcal</span>
+          </div>
+        </div>
+
+        <!-- SİBER BAŞARIMLAR VE MADALYALAR -->
+        <h3 class="section-title mt-20"><i data-lucide="award" style="width:16px;height:16px;"></i> Siber Başarılar & Rozetler</h3>
+        <div class="achievements-grid" id="achievements-section" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;">
+          
+          <div class="achievement-card locked" id="badge-protein" data-tip="Günlük protein hedefine ulaşın">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="shield" class="badge-icon"></i>
+            </div>
+            <div class="achievement-info">
+              <h5>Protein Muhafızı</h5>
+              <div class="achievement-status">Kilitli</div>
+            </div>
+          </div>
+          
+          <div class="achievement-card locked" id="badge-burn" data-tip="Kaloriyi hedefin altında tutup Yağ Yakımı moduna geçin">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="flame" class="badge-icon"></i>
+            </div>
+            <div class="achievement-info">
+              <h5>Süper Yakım</h5>
+              <div class="achievement-status">Kilitli</div>
+            </div>
+          </div>
+          
+          <div class="achievement-card locked" id="badge-steps" data-tip="Günde 10.000 adım atın">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="footprints" class="badge-icon"></i>
+            </div>
+            <div class="achievement-info">
+              <h5>Neon Gezgin</h5>
+              <div class="achievement-status">Kilitli</div>
+            </div>
+          </div>
+          
+          <div class="achievement-card locked" id="badge-water" data-tip="Günde en az 8 bardak (2L) su için">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="droplet" class="badge-icon"></i>
+            </div>
+            <div class="achievement-info">
+              <h5>Su Elementi</h5>
+              <div class="achievement-status">Kilitli</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <button class="btn-metal" id="btn-reset-today" style="margin-top: 20px; border: 1px solid rgba(255, 51, 102, 0.3); color: var(--accent-pink);">
+          <i data-lucide="trash-2"></i> Bugünün Verilerini Sıfırla
+        </button>
+      </section>
+
+      <!-- ════════════ SİBER PROFİL ════════════ -->
+      <section id="view-profile" class="view">
+        <h2 class="view-title"><i data-lucide="user" style="width:22px;height:22px;color:#00e5ff;"></i> Siber Profil</h2>
+        <div class="text-muted mb-15">Kişisel parametrelerinizi güncelleyin ve hedeflerinizi kalibre edin.</div>
+
+        <!-- Siber Avatar Kartı -->
+        <div class="metal-card profile-avatar-card" style="text-align: center; padding: 25px 20px;">
+          <div class="profile-avatar-wrapper" style="position: relative; width: 90px; height: 90px; margin: 0 auto 15px;">
+            <div class="avatar-ring" style="position: absolute; top:-5px; left:-5px; right:-5px; bottom:-5px; border-radius:50%; border:2px dashed #00e5ff; animation: spin-ring 20s infinite linear;"></div>
+            <div class="profile-avatar-inner" style="width: 100%; height: 100%; border-radius: 50%; background: var(--panel-border); display: flex; justify-content: center; align-items: center; border: 3px solid #00e5ff; box-shadow: 0 0 20px var(--primary-glow); overflow: hidden;">
+              <i data-lucide="user" style="width: 48px; height: 48px; color: #00e5ff;"></i>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px;">KOD ADI (İSİM)</label>
+            <input type="text" id="profile-name-input" class="metal-input" placeholder="Kod Adı Girin..." style="text-align: center; font-size: 1.1rem; font-weight: bold; background: rgba(0,0,0,0.4); border-color: rgba(0, 229, 255, 0.2); max-width: 250px; margin: 5px auto 0;">
+          </div>
+        </div>
+
+        <!-- Fiziksel Değerler Kartı -->
+        <div class="metal-card">
+          <h4 class="mb-10"><i data-lucide="info" style="width:16px;height:16px;color:#00e5ff;vertical-align:middle;margin-right:4px;"></i> Fiziksel Ölçüler</h4>
+          <div class="form-group">
+            <label>Cinsiyet</label>
+            <select id="profile-gender" class="metal-input">
+              <option value="male">Erkek</option>
+              <option value="female">Kadın</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Yaş</label>
+              <input type="number" id="profile-age" class="metal-input" value="25" min="1" max="120">
+            </div>
+            <div class="form-group">
+              <label>Boy (cm)</label>
+              <input type="number" id="profile-height" class="metal-input" value="175" min="50" max="250">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Güncel Kilo (kg)</label>
+            <input type="number" id="profile-weight" class="metal-input" value="70" step="0.1" min="20" max="400">
+          </div>
+        </div>
+
+        <!-- Aktivite Seviyesi & Kalori Hedefi -->
+        <div class="metal-card">
+          <h4 class="mb-10"><i data-lucide="sliders" style="width:16px;height:16px;color:#ffcc00;vertical-align:middle;margin-right:4px;"></i> Aktivite & Kalibrasyon</h4>
+          <div class="form-group">
+            <label>Günlük Aktivite Düzeyi</label>
+            <select id="profile-activity" class="metal-input">
+              <option value="1.2">Masa başı (Hareketsiz)</option>
+              <option value="1.375">Hafif Egzersiz (1-3 gün/hafta)</option>
+              <option value="1.55">Orta Egzersiz (3-5 gün/hafta)</option>
+              <option value="1.725">Ağır Egzersiz (6-7 gün/hafta)</option>
+              <option value="1.9">Çok Ağır / Profesyonel Sporcu</option>
+            </select>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Kalori Açığı / Fazlası</label>
+            <input type="range" id="profile-deficit" class="deficit-slider" min="-1000" max="1000" step="50" value="0">
+            <div class="deficit-label" id="profile-deficit-label" style="font-size:0.8rem;">Kalori Dengesi: 0 kcal (Kilo Koruma)</div>
+          </div>
+        </div>
+
+        <!-- Siber Matris Sonuçları -->
+        <div class="metal-card results-box visible" id="profile-results-card" style="margin-top: 0; background: rgba(0, 229, 255, 0.02); border-color: rgba(0, 229, 255, 0.1); display: block;">
+          <h4 class="mb-10" style="color: #00e5ff; text-shadow: 0 0 8px var(--primary-glow);"><i data-lucide="cpu" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"></i> Siber Matris Sonuçları</h4>
+          <div class="result-row"><span>BMI (Vücut Kitle İndeksi):</span> <span id="prof-res-bmi" class="font-bold">-</span></div>
+          <div class="result-row"><span>Yağsız Vücut Kütlesi (LBM):</span> <span id="prof-res-lbm" class="font-bold" style="color:#ffcc00;">-</span></div>
+          <div class="result-row"><span>BMR (Bazal Metabolizma Hızı):</span> <span id="prof-res-bmr" class="font-bold">-</span></div>
+          <div class="result-row" style="font-size:0.78rem;color:var(--text-muted);margin-top:-4px;">
+            <span>Formül:</span> <span id="prof-res-formula" style="color:#00e5ff;">-</span>
+          </div>
+          <div class="result-row"><span>TDEE (Toplam Günlük Harcama):</span> <span id="prof-res-tdee" class="text-cyan font-bold">-</span></div>
+          <div class="result-row"><span>Günlük Kalori Hedefi:</span> <span id="prof-res-goal" class="font-bold" style="color:#4ade80;">-</span></div>
+          <div class="result-row"><span>Makro Hedefleri:</span> <span id="prof-res-macros" class="font-bold" style="font-size: 0.85rem;">-</span></div>
+        </div>
+
+        <!-- Kaydet ve Uygula -->
+        <button class="btn-metal btn-metal-primary" id="btn-save-profile" style="margin-top: 10px;">
+          <i data-lucide="save"></i> Güncelle ve Senkronize Et
+        </button>
+      </section>
+
+    </div>
+
+    <!-- ═══════════════ BOTTOM NAV ═══════════════ -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-target="view-home">
+        <i data-lucide="home"></i>
+        <span>Ana Sayfa</span>
+      </div>
+      <div class="nav-item" data-target="view-add-food">
+        <i data-lucide="utensils"></i>
+        <span>Öğün</span>
+      </div>
+      <div class="nav-item" data-target="view-diary">
+        <i data-lucide="book-open"></i>
+        <span>Günlük</span>
+      </div>
+      <div class="nav-item" data-target="view-activity">
+        <i data-lucide="dumbbell"></i>
+        <span>Aktivite</span>
+      </div>
+      <div class="nav-item" data-target="view-calculator">
+        <i data-lucide="calculator"></i>
+        <span>Hesapla</span>
+      </div>
+      <div class="nav-item" data-target="view-stats">
+        <i data-lucide="bar-chart-2"></i>
+        <span>Rapor</span>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Uygulama Script Dosyaları -->
+  <script src="js/store.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/food.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pedometer.js"></script>
+  <script src="js/barcode.js"></script>
+  <script src="app.js"></script>
+  
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          console.log('ServiceWorker registered:', reg.scope);
+        }).catch(err => {
+          console.log('ServiceWorker error:', err);
+        });
+      });
+    }
+    // Tarih göster
+    const dateEl = document.getElementById('header-date');
+    if (dateEl) {
+      const now = new Date();
+      const opts = { day: 'numeric', month: 'long', weekday: 'long' };
+      dateEl.textContent = now.toLocaleDateString('tr-TR', opts);
+    }
+  </script>
+
+  <!-- Barkod Tarayıcı Arayüzü Simülatörü Modal -->
+  <div id="barcode-scanner-modal" class="scanner-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 15, 18, 0.95); z-index: 2000; align-items: center; justify-content: center;">
+    <div class="scanner-container" style="width: 90%; max-width: 400px; background: #14171d; border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 16px; padding: 20px; box-shadow: 0 0 30px rgba(0, 229, 255, 0.15); text-align: center; position: relative;">
+      <div class="scanner-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 10px;">
+        <h3 style="margin: 0; font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 8px;"><i data-lucide="scan-line" style="color: #00e5ff;"></i> SİBER BARKOD TARAMA</h3>
+        <button class="btn-close-scanner" id="btn-close-scanner" style="background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; transition: color 0.2s;" onclick="closeBarcodeScanner()">&times;</button>
+      </div>
+      <div class="scanner-viewfinder" style="position: relative; width: 100%; height: 220px; background: rgba(0,0,0,0.4); border: 2px stroke #2c303b; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.05);">
+        <!-- Siber Arayüz Elemanları -->
+        <div class="scanner-corner top-left" style="position: absolute; top: 15px; left: 15px; width: 20px; height: 20px; border-top: 3px solid #00e5ff; border-left: 3px solid #00e5ff;"></div>
+        <div class="scanner-corner top-right" style="position: absolute; top: 15px; right: 15px; width: 20px; height: 20px; border-top: 3px solid #00e5ff; border-right: 3px solid #00e5ff;"></div>
+        <div class="scanner-corner bottom-left" style="position: absolute; bottom: 15px; left: 15px; width: 20px; height: 20px; border-bottom: 3px solid #00e5ff; border-left: 3px solid #00e5ff;"></div>
+        <div class="scanner-corner bottom-right" style="position: absolute; bottom: 15px; right: 15px; width: 20px; height: 20px; border-bottom: 3px solid #00e5ff; border-right: 3px solid #00e5ff;"></div>
+        
+        <!-- Lazer Tarama Çizgisi -->
+        <div class="scanner-laser" style="position: absolute; left: 0; width: 100%; height: 3px; background: #00e5ff; box-shadow: 0 0 12px #00e5ff; opacity: 0.8; z-index: 10;"></div>
+        
+        <!-- Simülasyon Barkodu -->
+        <div class="scanner-barcode-graphic" style="display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 70px; opacity: 0.3;">
+          <div style="width: 3px; height: 60px; background: #fff;"></div>
+          <div style="width: 1px; height: 60px; background: #fff;"></div>
+          <div style="width: 4px; height: 60px; background: #fff;"></div>
+          <div style="width: 2px; height: 60px; background: #fff;"></div>
+          <div style="width: 5px; height: 60px; background: #fff;"></div>
+          <div style="width: 1px; height: 60px; background: #fff;"></div>
+          <div style="width: 3px; height: 60px; background: #fff;"></div>
+          <div style="width: 2px; height: 60px; background: #fff;"></div>
+          <div style="width: 6px; height: 60px; background: #fff;"></div>
+          <div style="width: 1px; height: 60px; background: #fff;"></div>
+          <div style="width: 4px; height: 60px; background: #fff;"></div>
+          <div style="width: 2px; height: 60px; background: #fff;"></div>
+        </div>
+        <div class="scanner-status-text" style="position: absolute; bottom: 25px; font-size: 0.65rem; color: #00e5ff; letter-spacing: 2px; font-weight: bold; text-shadow: 0 0 4px rgba(0,229,255,0.5);">SİSTEM BAĞLANTISI AKTİF</div>
+      </div>
+      <div class="scanner-footer" style="margin-top: 20px;">
+        <div class="scanning-status" id="scanner-status" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.5px;">Tarama yapılıyor, lütfen bekleyin...</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

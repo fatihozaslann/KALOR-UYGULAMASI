@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizlilik Politikası — FitMetal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0d0f12;
+      color: #eef2f3;
+      line-height: 1.7;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    header {
+      text-align: center;
+      padding: 40px 0 30px;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #00e5ff;
+      text-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+    }
+    .subtitle {
+      color: #8e9eab;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #00e5ff;
+      margin: 30px 0 10px;
+      padding-left: 12px;
+      border-left: 3px solid #00e5ff;
+    }
+    p {
+      color: #c0cdd6;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    ul li {
+      color: #c0cdd6;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .updated {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      color: #00e5ff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .highlight {
+      color: #4ade80;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: #8e9eab;
+      font-size: 0.82rem;
+    }
+    a { color: #00e5ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">FITMETAL</div>
+      <div class="subtitle">Kalori &amp; Aktivite Takip Uygulaması</div>
+    </header>
+
+    <h1>Gizlilik Politikası</h1>
+    <span class="updated">Son Güncelleme: Mayıs 2025</span>
+
+    <div class="card" style="margin-top: 24px;">
+      <p class="highlight">📌 Kısa Özet: FitMetal uygulaması hiçbir kişisel verinizi sunucularımıza göndermez veya depolamaz. Tüm verileriniz yalnızca cihazınızda saklanır.</p>
+    </div>
+
+    <h2>1. Veri Toplama ve Kullanım</h2>
+    <p>FitMetal uygulaması ("Uygulama"), kullanıcıların sağlık ve fitness hedeflerini takip etmelerine yardımcı olmak amacıyla tasarlanmıştır. Uygulama <strong>hiçbir kişisel veriyi</strong> uzak sunuculara göndermez veya üçüncü şahıslarla paylaşmaz.</p>
+
+    <p>Uygulama içinde girdiğiniz veriler şunlardır:</p>
+    <ul>
+      <li>Yaş, cinsiyet, boy, kilo bilgileri (BMR/TDEE hesabı için)</li>
+      <li>Günlük yemek ve kalori kayıtları</li>
+      <li>Egzersiz ve adım bilgileri</li>
+      <li>Su tüketimi kayıtları</li>
+      <li>Kullanıcı adı ve hedef bilgileri</li>
+    </ul>
+
+    <p>Bu veriler <span class="highlight">yalnızca cihazınızın yerel depolama alanında (localStorage / SQLite)</span> saklanır ve yalnızca sizin tarafınızdan erişilebilir.</p>
+
+    <h2>2. İnternet Erişimi</h2>
+    <p>Uygulama, aşağıdaki amaçlarla internet bağlantısı kullanır:</p>
+    <ul>
+      <li>Google Fonts — uygulama içi yazı tipi yüklemesi (sadece görünüm amaçlı)</li>
+      <li>Lucide Icons CDN — arayüz ikonlarının yüklenmesi</li>
+      <li>Chart.js CDN — grafiklerin oluşturulması</li>
+    </ul>
+    <p>Bu bağlantılar sırasında hiçbir kişisel veri bu hizmetlere gönderilmez.</p>
+
+    <h2>3. Üçüncü Taraf Hizmetler</h2>
+    <p>Uygulama aşağıdaki üçüncü taraf kütüphaneleri kullanmaktadır:</p>
+    <ul>
+      <li><strong>Chart.js</strong> — veri görselleştirme (MIT Lisansı)</li>
+      <li><strong>Lucide Icons</strong> — ikon kütüphanesi (ISC Lisansı)</li>
+      <li><strong>Google Fonts (Inter)</strong> — tipografi</li>
+    </ul>
+    <p>Bu hizmetlerin kendi gizlilik politikaları geçerlidir ve kullanıcı verilerine erişimleri yoktur.</p>
+
+    <h2>4. Sağlık Verileri</h2>
+    <p>FitMetal'e girdiğiniz sağlık bilgileri (kilo, BMI, kalori hedefi vb.) <strong>yalnızca kalori ve beslenme hesaplamaları için</strong> kullanılır. Bu veriler:</p>
+    <ul>
+      <li>Hiçbir sunucuya yüklenmez</li>
+      <li>Üçüncü şahıslarla paylaşılmaz</li>
+      <li>Ticari amaçlarla kullanılmaz</li>
+      <li>Yalnızca cihaz hafızasında (localStorage) saklanır</li>
+    </ul>
+
+    <h2>5. Çocukların Gizliliği</h2>
+    <p>FitMetal 13 yaşın altındaki çocuklara yönelik değildir ve bilerek bu yaş grubundan veri toplamaz. Eğer 13 yaşın altındaki bir çocuğun uygulamamızı kullandığını düşünüyorsanız, lütfen bizimle iletişime geçin.</p>
+
+    <h2>6. Veri Güvenliği</h2>
+    <p>Tüm verileriniz cihazınızda saklandığından, güvenlik cihazınızın güvenlik önlemlerine bağlıdır. Uygulamayı kaldırdığınızda tüm verileriniz de silinir.</p>
+
+    <h2>7. Değişiklikler</h2>
+    <p>Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Değişiklikler bu sayfada yayınlanacaktır. Uygulamayı kullanmaya devam etmeniz, güncellenmiş politikayı kabul ettiğiniz anlamına gelir.</p>
+
+    <h2>8. İletişim</h2>
+    <p>Bu gizlilik politikası hakkında sorularınız için lütfen uygulama mağazasındaki geliştirici iletişim bilgilerini kullanın.</p>
+
+    <footer>
+      <p>&copy; 2025 FitMetal. Tüm hakları saklıdır.</p>
+      <p style="margin-top: 6px;">Bu politika Türkçe hazırlanmıştır. Yasal anlaşmazlıklarda Türkçe metin geçerlidir.</p>
+    </footer>
+  </div>
+</body>
+</html>

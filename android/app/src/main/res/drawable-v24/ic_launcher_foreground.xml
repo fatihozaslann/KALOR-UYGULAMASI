@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dark background circle -->
+    <path
+        android:fillColor="#0d0f12"
+        android:pathData="M54,54m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0" />
+
+    <!-- Outer neon ring glow -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00e5ff"
+        android:strokeWidth="1.5"
+        android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0" />
+
+    <!-- Inner accent ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00e5ff"
+        android:strokeWidth="0.5"
+        android:strokeAlpha="0.4"
+        android:pathData="M54,54m-44,0a44,44 0,1 1,88 0a44,44 0,1 1,-88 0" />
+
+    <!-- Letter F — bold cyberpunk style -->
+    <path
+        android:fillColor="#00e5ff"
+        android:pathData="M35,30 L35,78 L44,78 L44,58 L65,58 L65,50 L44,50 L44,38 L68,38 L68,30 Z" />
+
+    <!-- M letter — right side -->
+    <path
+        android:fillColor="#00e5ff"
+        android:pathData="M50,65 L50,78 L58,78 L64,68 L70,78 L78,78 L78,65 L70,65 L70,72 L64,62 L58,72 L58,65 Z" />
+
+    <!-- Neon dot accent -->
+    <path
+        android:fillColor="#00e5ff"
+        android:pathData="M72,30m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+
+</vector>
